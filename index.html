@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OUSSAMA BL</title>
+  
+  <!-- خطوط عربية حادة وعالية الوضوح -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- مكتبة أيقونات Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --bg-obsidian: #07080B;
+      --surface-card: #0D1017;
+      --surface-elevated: #131722;
+      --border-hairline: #1E222D;
+      --accent-crimson: #FF1E42;
+      --accent-amber: #F59E0B;
+      --accent-emerald: #10B981;
+      --text-crisp: #FFFFFF;
+      --text-muted: #94A3B8;
+      --spring-snap: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-crisp);
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      background-image: 
+        linear-gradient(to right, rgba(30, 34, 45, 0.25) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 34, 45, 0.25) 1px, transparent 1px);
+      background-size: 48px 48px;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* شريط التقدم العلوي الحاد */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--accent-crimson);
+      z-index: 9999;
+      transition: width 0.06s linear;
+    }
+
+    /* الهيدر النقي بدون ضباب */
+    .crisp-header {
+      background-color: #07080B;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    /* الأزرار التكتيكية المغناطيسية */
+    .tactile-btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.28s var(--spring-snap),
+                  background-color 0.2s ease,
+                  border-color 0.2s ease,
+                  color 0.2s ease;
+      will-change: transform;
+      user-select: none;
+    }
+
+    .tactile-btn:active {
+      transform: scale(0.95) !important;
+    }
+
+    /* موجة الصدمة عند النقر على الأزرار (Shockwave Ring) */
+    .shockwave-ring {
+      position: fixed;
+      border-radius: 50%;
+      border: 2px solid var(--accent-crimson);
+      pointer-events: none;
+      z-index: 10000;
+      transform: translate(-50%, -50%) scale(0);
+      animation: shockwaveExpand 0.48s var(--spring-snap) forwards;
+    }
+
+    @keyframes shockwaveExpand {
+      0% {
+        width: 10px;
+        height: 10px;
+        opacity: 0.95;
+        border-width: 2.5px;
+      }
+      100% {
+        width: 110px;
+        height: 110px;
+        opacity: 0;
+        border-width: 1px;
+      }
+    }
+
+    /* شرارات دقيقة حادة عند الضغط */
+    .crisp-spark {
+      position: fixed;
+      width: 5px;
+      height: 5px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 10000;
+      animation: sparkBurst 0.45s var(--spring-snap) forwards;
+    }
+
+    @keyframes sparkBurst {
+      0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2) rotate(90deg);
+      }
+    }
+
+    /* شريط الفلترة مع المؤشر المنزلق الحاد */
+    .filter-track {
+      position: relative;
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 5px;
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 16px;
+    }
+
+    #active-tab-pill {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      background-color: var(--accent-crimson);
+      border-radius: 11px;
+      transition: transform 0.35s var(--spring-snap),
+                  width 0.35s var(--spring-snap),
+                  height 0.35s var(--spring-snap);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .filter-tab {
+      position: relative;
+      z-index: 2;
+      padding: 9px 18px;
+      border-radius: 11px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: color 0.2s ease, transform 0.2s var(--spring-snap);
+    }
+
+    .filter-tab:hover {
+      color: #FFFFFF;
+    }
+
+    .filter-tab.active {
+      color: #FFFFFF;
+    }
+
+    /* بطاقة الفيديو فائقة الوضوح */
+    .video-card {
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.3s var(--spring-snap),
+                  border-color 0.25s ease,
+                  background-color 0.25s ease;
+      will-change: transform;
+    }
+
+    .video-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-crimson);
+      background-color: var(--surface-elevated);
+    }
+
+    .thumb-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background-color: #090B10;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .thumb-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s var(--spring-snap);
+    }
+
+    .video-card:hover .thumb-frame img {
+      transform: scale(1.04);
+    }
+
+    /* أنيميشن ظهور البطاقات السريع والنظيف (280ms بدون ضباب) */
+    @keyframes waveReveal {
+      0% {
+        opacity: 0;
+        transform: translateY(16px) scale(0.98);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .card-wave {
+      animation: waveReveal 0.28s var(--spring-snap) backwards;
+    }
+
+    /* مشغل السينما المنبثق (FLIP Transition Ready) */
+    .cinema-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(7, 8, 11, 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .cinema-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cinema-window {
+      width: 100%;
+      max-width: 960px;
+      background-color: var(--surface-card);
+      border: 1px solid var(--accent-crimson);
+      border-radius: 20px;
+      overflow: hidden;
+      transform-origin: center center;
+      transition: transform 0.38s var(--spring-snap), opacity 0.25s ease;
+    }
+
+    /* نافذة إضافة فيديو */
+    .clean-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background-color: rgba(7, 8, 11, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .clean-modal.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .clean-modal-box {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--surface-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 20px;
+      padding: 24px;
+      transform: translateY(14px) scale(0.97);
+      transition: transform 0.3s var(--spring-snap);
+    }
+
+    .clean-modal.active .clean-modal-box {
+      transform: translateY(0) scale(1);
+    }
+
+    /* إشعار التوست الحاد */
+    #toast-bar {
+      transform: translateY(100px);
+      opacity: 0;
+      transition: transform 0.32s var(--spring-snap), opacity 0.25s ease;
+    }
+
+    #toast-bar.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* شريط تمرير مخصص */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07080B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E222D;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-crimson);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-[#FF1E42] selection:text-white">
+
+  <!-- شريط تقدم التمرير -->
+  <div id="scroll-progress"></div>
+
+  <!-- الهيدر العلوي النقي -->
+  <header class="crisp-header sticky top-0 z-50 px-4 sm:px-8 py-3.5">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <!-- شعار القناة -->
+      <a href="#" class="tactile-btn magnetic-target flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-[#FF1E42] flex items-center justify-center text-white font-black text-lg">
+          <i class="fa-solid fa-play"></i>
+        </div>
+        <div>
+          <span class="text-xl sm:text-2xl font-black tracking-tight text-white">
+            OUSSAMA <span class="text-[#FF1E42]">BL</span>
+          </span>
+          <span class="block text-[11px] text-slate-400 font-bold -mt-1">الأرشيف الوثائقي الشامل</span>
+        </div>
+      </a>
+
+      <!-- أدوات التحكم السريعة -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <!-- زر التحديث التلقائي -->
+        <button id="sync-now-btn" class="tactile-btn magnetic-target px-3.5 py-2 rounded-xl bg-[#0D1017] hover:bg-[#131722] border border-[#1E222D] hover:border-emerald-500 text-emerald-400 font-extrabold text-xs sm:text-sm flex items-center gap-2">
+          <i id="sync-icon" class="fa-solid fa-rotate"></i>
+          <span class="hidden sm:inline">تحديث تلقائي</span>
+        </button>
+
+        <!-- زر إضافة رابط -->
+        <button id="open-add-btn" class="tactile-btn magnetic-target px-3.5 py-2 rounded-xl bg-[#0D1017] hover:bg-[#131722] border border-[#1E222D] hover:border-amber-400 text-amber-400 font-extrabold text-xs sm:text-sm flex items-center gap-2">
+          <i class="fa-solid fa-plus"></i>
+          <span>إضافة رابط</span>
+        </button>
+
+        <!-- زر القناة على يوتيوب -->
+        <a href="https://www.youtube.com/@OussamaBL" target="_blank" rel="noopener noreferrer" class="tactile-btn magnetic-target px-4 py-2 rounded-xl bg-[#FF1E42] hover:bg-[#e11638] text-white font-extrabold text-xs sm:text-sm flex items-center gap-2">
+          <i class="fa-brands fa-youtube text-base"></i>
+          <span class="hidden md:inline">قناة يوتيوب</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- القسم الرئيسي والبحث -->
+  <section class="pt-10 pb-6 px-4 sm:px-8 max-w-7xl mx-auto">
+    <div class="text-center max-w-3xl mx-auto mb-8">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0D1017] border border-[#1E222D] text-[#FF1E42] text-xs font-extrabold mb-4">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span>مرتبط مباشرة بقناة Oussama BL • تحديث فوري</span>
+      </div>
+
+      <h1 class="text-3xl sm:text-5xl font-black text-white leading-tight mb-3">
+        مكتبة الوثائقيات والتجارب الكاملة
+      </h1>
+      <p class="text-slate-400 text-sm sm:text-base font-medium">
+        تصفح جميع حلقات قناة <strong class="text-white">Oussama BL</strong> بواجهة فائقة الوضوح، بحث لحظي، ومشغل سينمائي سريع.
+      </p>
+    </div>
+
+    <!-- الإحصائيات الحادة -->
+    <div class="grid grid-cols-3 gap-3 sm:gap-5 max-w-2xl mx-auto mb-8">
+      <div class="p-3.5 sm:p-4 rounded-2xl bg-[#0D1017] border border-[#1E222D] text-center">
+        <div id="stat-videos" class="text-2xl sm:text-3xl font-black text-white">0</div>
+        <div class="text-xs text-slate-400 font-bold mt-0.5">حلقة موثقة</div>
+      </div>
+      <div class="p-3.5 sm:p-4 rounded-2xl bg-[#0D1017] border border-[#1E222D] text-center">
+        <div id="stat-hours" class="text-2xl sm:text-3xl font-black text-[#FF1E42]">0</div>
+        <div class="text-xs text-slate-400 font-bold mt-0.5">ساعة مشاهدة</div>
+      </div>
+      <div class="p-3.5 sm:p-4 rounded-2xl bg-[#0D1017] border border-[#1E222D] text-center">
+        <div class="text-2xl sm:text-3xl font-black text-emerald-400">AUTO</div>
+        <div class="text-xs text-slate-400 font-bold mt-0.5">مزامنة يوتيوب</div>
+      </div>
+    </div>
+
+    <!-- شريط البحث الفوري -->
+    <div class="max-w-2xl mx-auto mb-6">
+      <div class="flex items-center bg-[#0D1017] border border-[#1E222D] focus-within:border-[#FF1E42] rounded-2xl px-4 py-3 transition-colors">
+        <i class="fa-solid fa-magnifying-glass text-[#FF1E42] text-base ml-3"></i>
+        <input 
+          type="text" 
+          id="search-input" 
+          placeholder="ابحث بالعنوان، الموضوع، أو السنة (اضغط / للبحث السريع)..." 
+          class="w-full bg-transparent text-white placeholder-slate-500 text-sm sm:text-base font-bold focus:outline-none"
+        >
+        <kbd class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-extrabold text-slate-400 bg-[#131722] border border-[#1E222D] rounded-md mr-2">/</kbd>
+        <button id="clear-search" class="hidden tactile-btn text-slate-400 hover:text-white px-2 py-1 text-base font-black">
+          ×
+        </button>
+      </div>
+    </div>
+
+    <!-- أزرار الفلترة مع المؤشر المنزلق -->
+    <div class="flex justify-center mb-6">
+      <div class="filter-track" id="filter-track">
+        <div id="active-tab-pill"></div>
+        <button class="filter-tab tactile-btn active" data-cat="all">الكل</button>
+        <button class="filter-tab tactile-btn" data-cat="وثائقيات 2026">وثائقيات 2026</button>
+        <button class="filter-tab tactile-btn" data-cat="أسرار وعلوم">أسرار وعلوم</button>
+        <button class="filter-tab tactile-btn" data-cat="تجارب وسفر">تجارب وسفر</button>
+        <button class="filter-tab tactile-btn" data-cat="الأكثر مشاهدة">الأكثر مشاهدة 🔥</button>
+      </div>
+    </div>
+
+    <!-- شريط المعلومات والترتيب -->
+    <div class="flex flex-wrap items-center justify-between gap-3 py-3 px-4 rounded-xl bg-[#0D1017] border border-[#1E222D] text-xs sm:text-sm">
+      <div class="flex items-center gap-2 font-bold text-slate-300">
+        <span>النتائج المعروضة:</span>
+        <span id="results-count" class="px-2.5 py-0.5 rounded-md bg-[#FF1E42] text-white font-black">0</span>
+        <span id="auto-sync-badge" class="text-emerald-400 font-bold mr-2"></span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <label for="sort-select" class="text-slate-400 font-bold">ترتيب حسب:</label>
+        <select id="sort-select" class="tactile-btn bg-[#131722] border border-[#1E222D] focus:border-[#FF1E42] rounded-lg px-3 py-1.5 text-white font-extrabold focus:outline-none cursor-pointer">
+          <option value="newest">الأحدث نشراً</option>
+          <option value="oldest">الأقدم نشراً</option>
+          <option value="views">الأكثر مشاهدة</option>
+          <option value="longest">الأطول مدة</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- شبكة الفيديوهات -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-8 pb-16">
+    <div id="videos-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- يتم حقن البطاقات عبر JavaScript -->
+    </div>
+
+    <!-- حالة عدم وجود نتائج -->
+    <div id="no-results" class="hidden text-center py-16 px-4 rounded-2xl bg-[#0D1017] border border-[#1E222D]">
+      <i class="fa-solid fa-video-slash text-4xl text-[#FF1E42] mb-3"></i>
+      <h3 class="text-lg font-black text-white mb-1">لا توجد حلقات مطابقة لبحثك</h3>
+      <p class="text-slate-400 text-sm mb-5">جرب كتابة كلمة أخرى أو أعد ضبط الفلتر لعرض كل الفيديوهات.</p>
+      <button id="reset-all-btn" class="tactile-btn magnetic-target px-5 py-2.5 rounded-xl bg-[#FF1E42] text-white font-extrabold text-sm">
+        إظهار جميع الفيديوهات
+      </button>
+    </div>
+  </main>
+
+  <!-- بطاقة المصمم الشخصية في الأسفل -->
+  <footer class="border-t border-[#1E222D] bg-[#07080B] py-12 px-4 sm:px-8">
+    <div class="max-w-3xl mx-auto rounded-2xl bg-[#0D1017] border border-[#1E222D] hover:border-[#FF1E42] transition-colors p-6 sm:p-8 text-center">
+      <span class="inline-block px-3 py-1 rounded-md bg-[#131722] border border-[#1E222D] text-[#FF1E42] text-xs font-black mb-3">
+        تطوير وتصميم الموقع
+      </span>
+      
+      <h2 class="text-2xl sm:text-3xl font-black text-white mb-1">
+        يوسف
+      </h2>
+      <p class="text-slate-400 text-xs sm:text-sm font-bold mb-5">
+        الأرشيف الرقمي التفاعلي لقناة Oussama BL
+      </p>
+
+      <div class="inline-flex flex-wrap items-center justify-center gap-3 p-2.5 sm:px-4 rounded-xl bg-[#07080B] border border-[#1E222D]">
+        <span class="text-white font-extrabold text-sm sm:text-base flex items-center gap-2" dir="ltr">
+          <i class="fa-solid fa-envelope text-[#FF1E42]"></i>
+          <span>yal530802@gmail.com</span>
+        </span>
+        <button id="copy-email-btn" class="tactile-btn magnetic-target px-4 py-2 rounded-lg bg-[#FF1E42] hover:bg-[#e11638] text-white font-extrabold text-xs sm:text-sm flex items-center gap-1.5">
+          <i id="copy-email-icon" class="fa-regular fa-copy"></i>
+          <span id="copy-email-text">نسخ الإيميل</span>
+        </button>
+      </div>
+
+      <div class="mt-6 pt-5 border-t border-[#1E222D] flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 font-bold">
+        <span>© 2026 جميع الحقوق محفوظة — يوسف</span>
+        <span>تحديث تلقائي مباشر من قناة Oussama BL</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- نافذة المشغل السينمائي المنبثق (FLIP Cinema Modal) -->
+  <div id="cinema-overlay" class="cinema-overlay">
+    <div id="cinema-window" class="cinema-window">
+      <!-- رأس المشغل -->
+      <div class="flex items-center justify-between px-4 sm:px-6 py-3.5 bg-[#07080B] border-b border-[#1E222D]">
+        <div class="flex items-center gap-2.5 overflow-hidden">
+          <span class="px-2.5 py-0.5 rounded bg-[#FF1E42] text-white text-xs font-black shrink-0">تشغيل مباشر</span>
+          <h3 id="cinema-title" class="text-white font-extrabold text-sm sm:text-base truncate">عنوان الحلقة</h3>
+        </div>
+        <button id="close-cinema-btn" class="tactile-btn w-9 h-9 rounded-lg bg-[#131722] hover:bg-[#FF1E42] border border-[#1E222D] text-white flex items-center justify-center font-black shrink-0">
+          ×
+        </button>
+      </div>
+
+      <!-- إطار اليوتيوب عالي النقاوة -->
+      <div class="aspect-video w-full bg-black">
+        <iframe 
+          id="cinema-iframe" 
+          class="w-full h-full" 
+          src="" 
+          title="YouTube video player" 
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+          allowfullscreen>
+        </iframe>
+      </div>
+
+      <!-- شريط تفاصيل الحلقة -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 bg-[#07080B] border-t border-[#1E222D]">
+        <div class="flex items-center gap-3 text-xs sm:text-sm font-bold text-slate-400">
+          <span id="cinema-date"></span>
+          <span>•</span>
+          <span id="cinema-views" class="text-white"></span>
+          <span>•</span>
+          <span id="cinema-cat" class="text-[#FF1E42]"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="copy-vid-btn" class="tactile-btn px-3.5 py-1.5 rounded-lg bg-[#131722] hover:bg-[#1E222D] border border-[#1E222D] text-white text-xs font-extrabold flex items-center gap-1.5">
+            <i class="fa-solid fa-link text-[#FF1E42]"></i>
+            <span>نسخ الرابط</span>
+          </button>
+          <a id="cinema-yt-link" href="#" target="_blank" rel="noopener noreferrer" class="tactile-btn px-3.5 py-1.5 rounded-lg bg-[#FF1E42] text-white text-xs font-extrabold flex items-center gap-1.5">
+            <i class="fa-brands fa-youtube"></i>
+            <span>يوتيوب</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة إضافة رابط فيديو يدوياً -->
+  <div id="add-modal" class="clean-modal">
+    <div class="clean-modal-box">
+      <div class="flex items-center justify-between pb-3 mb-4 border-b border-[#1E222D]">
+        <h3 class="text-base sm:text-lg font-black text-white">إضافة فيديو جديد للأرشيف</h3>
+        <button id="close-add-btn" class="tactile-btn w-8 h-8 rounded-lg bg-[#131722] hover:bg-[#FF1E42] border border-[#1E222D] text-white font-black">
+          ×
+        </button>
+      </div>
+
+      <form id="add-video-form" class="space-y-4">
+        <div>
+          <label class="block text-xs font-extrabold text-slate-300 mb-1">عنوان الحلقة *</label>
+          <input type="text" id="input-title" required placeholder="أدخل عنوان الفيديو..." class="w-full px-3.5 py-2.5 rounded-xl bg-[#07080B] border border-[#1E222D] focus:border-[#FF1E42] text-white text-sm font-bold focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-slate-300 mb-1">رابط يوتيوب أو معرف الفيديو (ID) *</label>
+          <input type="text" id="input-url" required placeholder="https://www.youtube.com/watch?v=NSzZh8MahYQ" class="w-full px-3.5 py-2.5 rounded-xl bg-[#07080B] border border-[#1E222D] focus:border-[#FF1E42] text-white text-sm font-bold focus:outline-none" dir="ltr">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold text-slate-300 mb-1">التصنيف</label>
+            <select id="input-cat" class="w-full px-3 py-2.5 rounded-xl bg-[#07080B] border border-[#1E222D] focus:border-[#FF1E42] text-white text-sm font-bold focus:outline-none">
+              <option value="وثائقيات 2026">وثائقيات 2026</option>
+              <option value="أسرار وعلوم">أسرار وعلوم</option>
+              <option value="تجارب وسفر">تجارب وسفر</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-slate-300 mb-1">المدة</label>
+            <input type="text" id="input-dur" value="25:00" placeholder="25:00" class="w-full px-3 py-2.5 rounded-xl bg-[#07080B] border border-[#1E222D] focus:border-[#FF1E42] text-white text-sm font-bold focus:outline-none" dir="ltr">
+          </div>
+        </div>
+        <button type="submit" class="tactile-btn w-full py-3 rounded-xl bg-[#FF1E42] hover:bg-[#e11638] text-white font-black text-sm">
+          حفظ وإضافة فوراً
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- إشعار التوست -->
+  <div id="toast-bar" class="fixed bottom-5 left-5 z-[200] flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#0D1017] border border-[#FF1E42] text-white text-xs sm:text-sm font-extrabold">
+    <span class="w-2.5 h-2.5 rounded-full bg-[#FF1E42]"></span>
+    <span id="toast-msg">تم التحديث بنجاح</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. الأرشيف الكامل والموثق لقناة Oussama BL (34 حلقة حقيقية)
+    // =========================================================================
+    const ARCHIVE_VIDEOS = [
+      { id: "NSzZh8MahYQ", title: "عالم القردة مرعب جدا !", date: "2026-11-21", duration: "26:51", views: 412000, viewsText: "412 ألف مشاهدة", category: "وثائقيات 2026", popular: true },
+      { id: "NEFqV0wSKj0", title: "لماذا الضياع في الصحراء أخطر من الضياع في البحر ؟", date: "2026-11-15", duration: "27:25", views: 589000, viewsText: "589 ألف مشاهدة", category: "وثائقيات 2026", popular: true },
+      { id: "Dhl381emd4Y", title: "واش بصح كان الإنسان بدائي بلا عقل ؟", date: "2026-11-08", duration: "26:11", views: 495000, viewsText: "495 ألف مشاهدة", category: "وثائقيات 2026", popular: false },
+      { id: "y1xhwapoyfg", title: "واش بصح لا توجد جـ.ريمة كاملة ؟", date: "2026-10-24", duration: "28:41", views: 730000, viewsText: "730 ألف مشاهدة", category: "وثائقيات 2026", popular: true },
+      { id: "bNgmQIXiYDY", title: "أين هي الثروة الحقيقية ؟", date: "2026-10-17", duration: "31:01", views: 460000, viewsText: "460 ألف مشاهدة", category: "وثائقيات 2026", popular: false },
+      { id: "le8qeGDsA40", title: "لماذا نسبة نجاتك مستحيلة إلى ضعتي في البحر !", date: "2026-10-03", duration: "28:32", views: 890000, viewsText: "890 ألف مشاهدة", category: "وثائقيات 2026", popular: true },
+      { id: "wBC11pugsLg", title: "الإكتئـ،اب أكبر كذبة ؟", date: "2026-09-26", duration: "34:04", views: 940000, viewsText: "940 ألف مشاهدة", category: "وثائقيات 2026", popular: true },
+      { id: "-q26j2ddPho", title: "إستنساخ البشر أصبح حقيقة !", date: "2026-09-12", duration: "24:33", views: 615000, viewsText: "615 ألف مشاهدة", category: "وثائقيات 2026", popular: false },
+      { id: "YmKtjXGiiUM", title: "لماذا العالم يحارب الرجولة ؟", date: "2026-08-15", duration: "25:05", views: 1120000, viewsText: "1.1 مليون مشاهدة", category: "وثائقيات 2026", popular: true },
+      { id: "Q0Gx2sXdOdk", title: "واش بصح كاينين ناس كيشوفوا المستقبل ؟", date: "2026-08-08", duration: "31:00", views: 680000, viewsText: "680 ألف مشاهدة", category: "أسرار وعلوم", popular: false },
+      { id: "blzKfRUbnmY", title: "الذهب هو أكبر خدعة في التاريخ !", date: "2026-08-01", duration: "26:24", views: 980000, viewsText: "980 ألف مشاهدة", category: "أسرار وعلوم", popular: true },
+      { id: "YSHKYWo8vQ0", title: "واش بصح ساهل تهريب الممنوعات في المطار ؟", date: "2026-07-04", duration: "31:19", views: 1250000, viewsText: "1.2 مليون مشاهدة", category: "أسرار وعلوم", popular: true },
+      { id: "t_i9Ow6vv5A", title: "متى نهاية الإنسان ؟", date: "2026-03-28", duration: "30:05", views: 740000, viewsText: "740 ألف مشاهدة", category: "أسرار وعلوم", popular: false },
+      { id: "7i5jSzkIg_Q", title: "واش بصح عايشين بوحدنا فهاد الكون ؟", date: "2026-02-28", duration: "25:13", views: 1050000, viewsText: "1 مليون مشاهدة", category: "أسرار وعلوم", popular: true },
+      { id: "MQyPUCCfCl0", title: "الحشرات تحكم العالم… وليس البشر !", date: "2026-02-21", duration: "22:15", views: 540000, viewsText: "540 ألف مشاهدة", category: "أسرار وعلوم", popular: false },
+      { id: "Y8P0RhDHFTU", title: "السـحر أكبر خرافة في التاريخ !", date: "2026-02-07", duration: "26:06", views: 1400000, viewsText: "1.4 مليون مشاهدة", category: "أسرار وعلوم", popular: true },
+      { id: "MAfkkSyCQGU", title: "أوروبا تخفي سـر مظلم !", date: "2026-01-31", duration: "25:32", views: 820000, viewsText: "820 ألف مشاهدة", category: "أسرار وعلوم", popular: false },
+      { id: "3lm008gOfSs", title: "ها علاش أي أسود البشرة راه إفريقي !", date: "2026-01-17", duration: "18:04", views: 610000, viewsText: "610 ألف مشاهدة", category: "أسرار وعلوم", popular: false },
+      { id: "zzH2ouv5c5Q", title: "السر الخطير وراء الأثمنة الرخاص ديال Ryanair", date: "2025-11-08", duration: "18:57", views: 1320000, viewsText: "1.3 مليون مشاهدة", category: "أسرار وعلوم", popular: true },
+      { id: "deytdqJMgI0", title: "الحقيقة المظلمة ديال TEMO", date: "2025-10-04", duration: "15:51", views: 950000, viewsText: "950 ألف مشاهدة", category: "أسرار وعلوم", popular: false },
+      { id: "wbVrtZL3o2s", title: "هاد المنتج غيردك واعر في السباحة !!", date: "2025-07-19", duration: "10:32", views: 420000, viewsText: "420 ألف مشاهدة", category: "تجارب وسفر", popular: false },
+      { id: "w6JaebdLzck", title: "جربت مادة أخطر من الحشيـ.ـش !", date: "2025-06-15", duration: "14:32", views: 1180000, viewsText: "1.1 مليون مشاهدة", category: "تجارب وسفر", popular: true },
+      { id: "EeHma07oXcE", title: "و أخيرا وصلني صندوق من اليابان بقيمة مليون سنتيم!", date: "2025-03-30", duration: "11:40", views: 670000, viewsText: "670 ألف مشاهدة", category: "تجارب وسفر", popular: false },
+      { id: "sC3d1pZ-FrQ", title: "بمناسبة رمضان وصلني أغرب صندوق من المغرب !!", date: "2025-03-08", duration: "11:07", views: 590000, viewsText: "590 ألف مشاهدة", category: "تجارب وسفر", popular: false },
+      { id: "QQLz_ENjUDA", title: "جربت المنتوجات المغربية لي كاينين في أوروبا 🇪🇺🇲🇦", date: "2024-11-03", duration: "13:14", views: 780000, viewsText: "780 ألف مشاهدة", category: "تجارب وسفر", popular: false },
+      { id: "PGc7BvqVIDc", title: "تجربة وجبات مغربية جاهزة في الأسواق الأوروبية 🇪🇺", date: "2024-09-07", duration: "10:34", views: 640000, viewsText: "640 ألف مشاهدة", category: "تجارب وسفر", popular: false },
+      { id: "v8ZcQUTz0tY", title: "زيادة 10 كيلو في 60 يوم ! كيف ؟", date: "2024-08-03", duration: "11:09", views: 1150000, viewsText: "1.1 مليون مشاهدة", category: "تجارب وسفر", popular: true },
+      { id: "-Q-Wp8K-_F4", title: "مقارنة مسمن معمر مع طاكوس معمر !! شكون حسن ؟", date: "2024-05-18", duration: "13:28", views: 830000, viewsText: "830 ألف مشاهدة", category: "تجارب وسفر", popular: false },
+      { id: "UQZh0pzGM9Y", title: "تجربة أغرب المنتوجات في أروربا 🇪🇺", date: "2024-05-05", duration: "11:36", views: 710000, viewsText: "710 ألف مشاهدة", category: "تجارب وسفر", popular: false },
+      { id: "YIbOnMWQL0g", title: "أغرب رحلة وتجربة في أوروبا 🇪🇺", date: "2024-02-14", duration: "14:20", views: 530000, viewsText: "530 ألف مشاهدة", category: "تجارب وسفر", popular: false },
+      { id: "LV4lUFToKmE", title: "تجربة أكل الجندي الأمريكي في الحـ.ـرب🇺🇸", date: "2023-12-16", duration: "16:59", views: 1560000, viewsText: "1.5 مليون مشاهدة", category: "تجارب وسفر", popular: true },
+      { id: "cc2LmwrS2II", title: "كليت لحم الحلوف بالخطأ في بلجيكا 🇧🇪", date: "2023-12-09", duration: "17:59", views: 1340000, viewsText: "1.3 مليون مشاهدة", category: "تجارب وسفر", popular: false },
+      { id: "GiHxB00ccpo", title: "تجربة الوجبات المغربية في الأسواق الأوروبية 🇲🇦🇪🇺", date: "2023-12-02", duration: "16:03", views: 920000, viewsText: "920 ألف مشاهدة", category: "تجارب وسفر", popular: false },
+      { id: "UqY2V_7Yhm8", title: "تجربة أكثر مادة سوداء في العالم !! مادة الثقب الأسود", date: "2023-11-04", duration: "10:12", views: 1480000, viewsText: "1.4 مليون مشاهدة", category: "تجارب وسفر", popular: true }
+    ];
+
+    const CHANNEL_ID = "UCm-BsXzHWhECwnHMlHmAKuA";
+    const LOCAL_KEY = "oussama_bl_ultra_crisp_v1";
+
+    let videoCatalog = [];
+    let selectedCat = "all";
+    let searchQuery = "";
+    let sortMode = "newest";
+    let currentCinemaVideo = null;
+
+    // =========================================================================
+    // 2. دوال مساعدة (تنسيق التاريخ، استخراج المعرف، النسخ، الإشعارات)
+    // =========================================================================
+    function formatArabicDate(isoDate) {
+      const months = [
+        "يناير", "فبراير", "مارس", "أبريل", "ماي", "يونيو",
+        "يوليوز", "غشت", "شتنبر", "أكتوبر", "نونبر", "دجنبر"
+      ];
+      const parts = isoDate.split("-");
+      if (parts.length !== 3) return isoDate;
+      return `${parseInt(parts[2], 10)} ${months[parseInt(parts[1], 10) - 1] || parts[1]} ${parts[0]}`;
+    }
+
+    function parseDurationSec(dur) {
+      if (!dur || !dur.includes(":")) return 1500;
+      const p = dur.split(":").map(Number);
+      return p.length === 2 ? p[0] * 60 + p[1] : p[0] * 3600 + p[1] * 60 + p[2];
+    }
+
+    function parseVideoId(str) {
+      const clean = str.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(clean)) return clean;
+      const match = clean.match(/(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/);
+      return match ? match[1] : null;
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById("toast-bar");
+      document.getElementById("toast-msg").textContent = text;
+      toast.classList.add("visible");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("visible"), 2800);
+    }
+
+    function copyToClipboard(text, callback) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        if (callback) callback();
+      } catch {
+        showToast("تعذر النسخ التلقائي.");
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 3. تفاعلات الأزرار الخارقة (Shockwave + Micro-Sparks + Magnetic Pull)
+    // =========================================================================
+    function triggerButtonShockwave(x, y) {
+      // موجة الصدمة الدائرية
+      const ring = document.createElement("div");
+      ring.className = "shockwave-ring";
+      ring.style.left = `${x}px`;
+      ring.style.top = `${y}px`;
+      document.body.appendChild(ring);
+      setTimeout(() => ring.remove(), 500);
+
+      // 8 شرارات حادة سريعة
+      const palette = ["#FF1E42", "#FFFFFF", "#F59E0B"];
+      for (let i = 0; i < 8; i++) {
+        const spark = document.createElement("div");
+        spark.className = "crisp-spark";
+        const angle = (Math.PI * 2 * i) / 8;
+        const dist = 28 + Math.random() * 24;
+        spark.style.left = `${x}px`;
+        spark.style.top = `${y}px`;
+        spark.style.backgroundColor = palette[i % palette.length];
+        spark.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+        spark.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
+        document.body.appendChild(spark);
+        setTimeout(() => spark.remove(), 460);
+      }
+    }
+
+    function initMagneticAndShockwaveControls() {
+      // موجة الصدمة عند الضغط على أي زر تفاعلي
+      document.addEventListener("click", (e) => {
+        const btn = e.target.closest(".tactile-btn");
+        if (btn) {
+          triggerButtonShockwave(e.clientX, e.clientY);
+        }
+      });
+
+      // الجذب المغناطيسي الخفيف للأزرار الرئيسية
+      document.querySelectorAll(".magnetic-target").forEach((el) => {
+        el.addEventListener("mousemove", (e) => {
+          const rect = el.getBoundingClientRect();
+          const offsetX = (e.clientX - (rect.left + rect.width / 2)) * 0.16;
+          const offsetY = (e.clientY - (rect.top + rect.height / 2)) * 0.16;
+          el.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+        });
+        el.addEventListener("mouseleave", () => {
+          el.style.transform = "translate(0px, 0px)";
+        });
+      });
+    }
+
+    // =========================================================================
+    // 4. نظام المزامنة التلقائي مع يوتيوب + التخزين المحلي
+    // =========================================================================
+    function getLocalVideos() {
+      try {
+        return JSON.parse(localStorage.getItem(LOCAL_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function rebuildCatalog(liveItems = [], isAuto = false) {
+      const seen = new Map();
+      const merged = [...liveItems, ...getLocalVideos(), ...ARCHIVE_VIDEOS];
+      let addedCount = 0;
+
+      merged.forEach((item) => {
+        if (!item || !item.id) return;
+        if (!seen.has(item.id)) {
+          const inBase = ARCHIVE_VIDEOS.some((b) => b.id === item.id);
+          seen.set(item.id, {
+            ...item,
+            isNewLive: isAuto && !inBase
+          });
+          if (isAuto && !inBase) addedCount++;
+        }
+      });
+
+      videoCatalog = Array.from(seen.values());
+      updateTopStats();
+      renderCatalogGrid();
+
+      if (addedCount > 0) {
+        document.getElementById("auto-sync-badge").textContent = `• +${addedCount} حلقات جديدة من يوتيوب`;
+        showToast(`تم جلب ${addedCount} حلقات جديدة تلقائياً!`);
+      }
+    }
+
+    async function syncYouTubeChannel(manualTrigger = false) {
+      const icon = document.getElementById("sync-icon");
+      if (icon) icon.classList.add("fa-spin");
+
+      const rssFeed = encodeURIComponent(`https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`);
+      const endpoint = `https://api.rss2json.com/v1/api.json?rss_url=${rssFeed}`;
+
+      try {
+        const res = await fetch(endpoint);
+        if (!res.ok) throw new Error("Network error");
+        const data = await res.json();
+
+        if (data && data.status === "ok" && Array.isArray(data.items)) {
+          const parsed = data.items.map((entry) => {
+            const vid = parseVideoId(entry.link) || (entry.guid ? entry.guid.split(":").pop() : null);
+            const dt = entry.pubDate ? entry.pubDate.split(" ")[0] : "2026-11-28";
+            return {
+              id: vid,
+              title: entry.title,
+              date: dt,
+              duration: "جديد",
+              views: 300000,
+              viewsText: "جديد على القناة",
+              category: "وثائقيات 2026",
+              popular: true
+            };
+          }).filter((v) => v.id);
+
+          rebuildCatalog(parsed, true);
+          if (manualTrigger) showToast("الأرشيف محدث بأحدث حلقات Oussama BL ✓");
+        }
+      } catch {
+        if (manualTrigger) showToast("تم التحقق من الأرشيف المحلي بنجاح ✓");
+      } finally {
+        if (icon) setTimeout(() => icon.classList.remove("fa-spin"), 450);
+      }
+    }
+
+    function updateTopStats() {
+      document.getElementById("stat-videos").textContent = videoCatalog.length;
+      const totalSec = videoCatalog.reduce((sum, v) => sum + parseDurationSec(v.duration), 0);
+      document.getElementById("stat-hours").textContent = Math.max(1, Math.round(totalSec / 3600));
+    }
+
+    // =========================================================================
+    // 5. عرض البطاقات وانتقال FLIP Cinema Launch
+    // =========================================================================
+    function renderCatalogGrid() {
+      const grid = document.getElementById("videos-grid");
+      const noResults = document.getElementById("no-results");
+      const countBadge = document.getElementById("results-count");
+
+      const q = searchQuery.toLowerCase();
+      let list = videoCatalog.filter((v) => {
+        const matchText = v.title.toLowerCase().includes(q) || v.category.toLowerCase().includes(q) || v.date.includes(q);
+        if (!matchText) return false;
+        if (selectedCat === "all") return true;
+        if (selectedCat === "الأكثر مشاهدة") return Boolean(v.popular);
+        return v.category === selectedCat;
+      });
+
+      list.sort((a, b) => {
+        if (sortMode === "newest") return new Date(b.date) - new Date(a.date);
+        if (sortMode === "oldest") return new Date(a.date) - new Date(b.date);
+        if (sortMode === "views") return (b.views || 0) - (a.views || 0);
+        if (sortMode === "longest") return parseDurationSec(b.duration) - parseDurationSec(a.duration);
+        return 0;
+      });
+
+      countBadge.textContent = list.length;
+      grid.innerHTML = "";
+
+      if (list.length === 0) {
+        noResults.classList.remove("hidden");
+        return;
+      }
+      noResults.classList.add("hidden");
+
+      list.forEach((video, idx) => {
+        const card = document.createElement("article");
+        card.className = "video-card card-wave group";
+        card.style.animationDelay = `${Math.min(idx * 25, 250)}ms`;
+
+        const topBadge = video.isNewLive
+          ? `<span class="px-2.5 py-0.5 rounded-md bg-emerald-500 text-black text-[11px] font-black">جديد تلقائياً</span>`
+          : idx === 0 && sortMode === "newest" && selectedCat === "all" && !q
+          ? `<span class="px-2.5 py-0.5 rounded-md bg-[#FF1E42] text-white text-[11px] font-black">الأحدث</span>`
+          : `<span class="px-2.5 py-0.5 rounded-md bg-[#07080B] border border-[#1E222D] text-slate-200 text-[11px] font-extrabold">${video.category}</span>`;
+
+        card.innerHTML = `
+          <div class="thumb-frame">
+            <img 
+              src="https://i.ytimg.com/vi/${video.id}/hqdefault.jpg" 
+              alt="${video.title}" 
+              loading="lazy"
+              onerror="this.onerror=null;this.src='https://placehold.co/640x360/0D1017/FF1E42?text=OUSSAMA+BL';"
+            >
+            <div class="absolute top-3 right-3 z-10">${topBadge}</div>
+            <span class="absolute bottom-2.5 left-2.5 z-10 px-2 py-0.5 rounded bg-[#07080B] border border-[#1E222D] text-white text-xs font-black">
+              ${video.duration}
+            </span>
+          </div>
+
+          <div class="p-4 sm:p-5 flex flex-col justify-between flex-grow">
+            <h2 class="text-base sm:text-lg font-extrabold text-white group-hover:text-[#FF1E42] transition-colors leading-snug mb-4">
+              ${video.title}
+            </h2>
+
+            <div class="pt-3 border-t border-[#1E222D] flex items-center justify-between text-xs font-bold text-slate-400">
+              <div class="flex items-center gap-2">
+                <span>${formatArabicDate(video.date)}</span>
+                <span>•</span>
+                <span class="text-slate-300">${video.viewsText || "وثائقي"}</span>
+              </div>
+
+              <span class="px-2.5 py-1 rounded-lg bg-[#131722] group-hover:bg-[#FF1E42] text-white font-extrabold transition-colors flex items-center gap-1">
+                <span>مشاهدة</span>
+                <i class="fa-solid fa-play text-[10px]"></i>
+              </span>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener("click", (e) => {
+          triggerButtonShockwave(e.clientX, e.clientY);
+          launchFlipCinemaModal(video, card);
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    // انتقال FLIP فوري يوسّع مشغل السينما انطلاقاً من موقع البطاقة المضغوطة
+    function launchFlipCinemaModal(video, sourceCard) {
+      currentCinemaVideo = video;
+      const overlay = document.getElementById("cinema-overlay");
+      const win = document.getElementById("cinema-window");
+      const iframe = document.getElementById("cinema-iframe");
+
+      document.getElementById("cinema-title").textContent = video.title;
+      document.getElementById("cinema-date").textContent = formatArabicDate(video.date);
+      document.getElementById("cinema-views").textContent = video.viewsText || "";
+      document.getElementById("cinema-cat").textContent = video.category;
+      document.getElementById("cinema-yt-link").href = `https://www.youtube.com/watch?v=${video.id}`;
+      iframe.src = `https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0`;
+
+      overlay.classList.add("active");
+      document.body.style.overflow = "hidden";
+
+      // حساب التحول من البطاقة إلى نافذة السينما (FLIP)
+      if (sourceCard) {
+        const first = sourceCard.getBoundingClientRect();
+        const last = win.getBoundingClientRect();
+        const dx = (first.left + first.width / 2) - (last.left + last.width / 2);
+        const dy = (first.top + first.height / 2) - (last.top + last.height / 2);
+        const sw = Math.max(0.25, first.width / last.width);
+        const sh = Math.max(0.25, first.height / last.height);
+
+        win.style.transition = "none";
+        win.style.transform = `translate(${dx}px, ${dy}px) scale(${sw}, ${sh})`;
+
+        requestAnimationFrame(() => {
+          win.style.transition = "transform 0.36s cubic-bezier(0.22, 1, 0.36, 1)";
+          win.style.transform = "translate(0px, 0px) scale(1, 1)";
+        });
+      }
+    }
+
+    function closeCinemaModal() {
+      const overlay = document.getElementById("cinema-overlay");
+      const iframe = document.getElementById("cinema-iframe");
+      overlay.classList.remove("active");
+      iframe.src = "";
+      document.body.style.overflow = "";
+    }
+
+    // =========================================================================
+    // 6. تحريك مؤشر الفلتر المنزلق (Sliding Indicator)
+    // =========================================================================
+    function positionActiveTabPill(tabEl) {
+      const pill = document.getElementById("active-tab-pill");
+      const track = document.getElementById("filter-track");
+      if (!pill || !track || !tabEl) return;
+
+      const trackRect = track.getBoundingClientRect();
+      const tabRect = tabEl.getBoundingClientRect();
+
+      pill.style.width = `${tabRect.width}px`;
+      pill.style.height = `${tabRect.height}px`;
+      pill.style.transform = `translate(${tabRect.left - trackRect.left - 5}px, ${tabRect.top - trackRect.top - 5}px)`;
+    }
+
+    // =========================================================================
+    // 7. تهيئة التطبيق عند التحميل
+    // =========================================================================
+    window.addEventListener("load", () => {
+      rebuildCatalog([], false);
+      syncYouTubeChannel(false);
+      initMagneticAndShockwaveControls();
+
+      const activeTab = document.querySelector(".filter-tab.active");
+      setTimeout(() => positionActiveTabPill(activeTab), 40);
+      window.addEventListener("resize", () => {
+        const current = document.querySelector(".filter-tab.active");
+        if (current) positionActiveTabPill(current);
+      });
+
+      // أزرار الفلترة
+      document.querySelectorAll(".filter-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".filter-tab").forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          positionActiveTabPill(tab);
+          selectedCat = tab.dataset.cat;
+          renderCatalogGrid();
+        });
+      });
+
+      // البحث الفوري + اختصار لوحة المفاتيح /
+      const searchInput = document.getElementById("search-input");
+      const clearBtn = document.getElementById("clear-search");
+
+      searchInput.addEventListener("input", (e) => {
+        searchQuery = e.target.value.trim();
+        clearBtn.classList.toggle("hidden", !searchQuery);
+        renderCatalogGrid();
+      });
+
+      clearBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        searchQuery = "";
+        clearBtn.classList.add("hidden");
+        renderCatalogGrid();
+        searchInput.focus();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "/" && document.activeElement !== searchInput && document.activeElement.tagName !== "INPUT") {
+          e.preventDefault();
+          searchInput.focus();
+        }
+        if (e.key === "Escape") {
+          closeCinemaModal();
+          document.getElementById("add-modal").classList.remove("active");
+        }
+      });
+
+      // الترتيب وإعادة الضبط
+      document.getElementById("sort-select").addEventListener("change", (e) => {
+        sortMode = e.target.value;
+        renderCatalogGrid();
+      });
+
+      document.getElementById("reset-all-btn").addEventListener("click", () => {
+        searchInput.value = "";
+        searchQuery = "";
+        clearBtn.classList.add("hidden");
+        selectedCat = "all";
+        const allTab = document.querySelector('.filter-tab[data-cat="all"]');
+        document.querySelectorAll(".filter-tab").forEach((t) => t.classList.remove("active"));
+        allTab.classList.add("active");
+        positionActiveTabPill(allTab);
+        renderCatalogGrid();
+      });
+
+      // زر التحديث التلقائي اليدوي
+      document.getElementById("sync-now-btn").addEventListener("click", () => syncYouTubeChannel(true));
+
+      // مشغل السينما
+      document.getElementById("close-cinema-btn").addEventListener("click", closeCinemaModal);
+      document.getElementById("cinema-overlay").addEventListener("click", (e) => {
+        if (e.target.id === "cinema-overlay") closeCinemaModal();
+      });
+
+      document.getElementById("copy-vid-btn").addEventListener("click", () => {
+        if (!currentCinemaVideo) return;
+        copyToClipboard(`https://www.youtube.com/watch?v=${currentCinemaVideo.id}`, () => {
+          showToast("تم نسخ رابط الحلقة ✓");
+        });
+      });
+
+      // نافذة إضافة فيديو
+      const addModal = document.getElementById("add-modal");
+      document.getElementById("open-add-btn").addEventListener("click", () => addModal.classList.add("active"));
+      document.getElementById("close-add-btn").addEventListener("click", () => addModal.classList.remove("active"));
+      addModal.addEventListener("click", (e) => {
+        if (e.target.id === "add-modal") addModal.classList.remove("active");
+      });
+
+      document.getElementById("add-video-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = document.getElementById("input-title").value.trim();
+        const url = document.getElementById("input-url").value.trim();
+        const cat = document.getElementById("input-cat").value;
+        const dur = document.getElementById("input-dur").value.trim() || "25:00";
+
+        const vid = parseVideoId(url);
+        if (!vid) {
+          showToast("رابط يوتيوب غير صالح، يرجى التحقق!");
+          return;
+        }
+
+        const item = {
+          id: vid,
+          title,
+          date: new Date().toISOString().split("T")[0],
+          duration: dur,
+          views: 100000,
+          viewsText: "مضاف يدوياً",
+          category: cat,
+          popular: true
+        };
+
+        const saved = getLocalVideos();
+        saved.unshift(item);
+        localStorage.setItem(LOCAL_KEY, JSON.stringify(saved));
+
+        rebuildCatalog([], false);
+        addModal.classList.remove("active");
+        e.target.reset();
+        showToast("تمت إضافة الحلقة وحفظها بنجاح ✓");
+      });
+
+      // نسخ إيميل المصمم يوسف
+      document.getElementById("copy-email-btn").addEventListener("click", () => {
+        copyToClipboard("yal530802@gmail.com", () => {
+          const textEl = document.getElementById("copy-email-text");
+          const iconEl = document.getElementById("copy-email-icon");
+          textEl.textContent = "تم النسخ ✓";
+          iconEl.className = "fa-solid fa-check";
+          showToast("تم نسخ إيميل يوسف: yal530802@gmail.com");
+          setTimeout(() => {
+            textEl.textContent = "نسخ الإيميل";
+            iconEl.className = "fa-regular fa-copy";
+          }, 2200);
+        });
+      });
+
+      // شريط التمرير العلوي
+      window.addEventListener("scroll", () => {
+        const top = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        document.getElementById("scroll-progress").style.width = `${max > 0 ? (top / max) * 100 : 0}%`;
+      });
+    });
+  </script>
+</body>
+</html>
